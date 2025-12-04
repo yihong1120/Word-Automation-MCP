@@ -1,0 +1,5 @@
+src\word_automation_mcp.egg-info
+.env
+__pycache__/
+test_documents/*
+*.txt

@@ -1,0 +1,58 @@
+[project]
+name = "word-automation-mcp"
+version = "0.1.0"
+description = "Windows-only Word automation MCP server using win32com + fastmcp"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Your Name", email = "you@example.com" },
+]
+
+dependencies = [
+  "fastmcp>=2.0.0",
+  "pywin32>=306",
+  "python-dotenv>=1.0.0",
+  "Pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pre-commit>=3.5.0",
+  "ruff>=0.1.0",
+  "black>=23.0.0",
+  "isort>=5.12.0",
+  "mypy>=1.7.0",
+]
+
+[project.scripts]
+word-automation-mcp = "src.server:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "C4", "UP", "ARG", "SIM"]
+ignore = ["E501", "B008", "C901", "W191"]
+
+[tool.black]
+line-length = 88
+target-version = ['py310']
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.bandit]
+exclude_dirs = ["tests"]
+skips = ["B101", "B601"]
